@@ -237,6 +237,10 @@ export async function POST(request: Request) {
     if (error instanceof ChatSDKError) {
       return error.toResponse();
     }
+
+    // Fallback response for unexpected errors
+    console.error('Unexpected error:', error);
+    return new Response('Internal Server Error', { status: 500 });
   }
 }
 
